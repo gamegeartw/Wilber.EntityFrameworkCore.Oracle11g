@@ -8,11 +8,16 @@
     <!-- 關閉自動刪減,System.Text.Json 的修補版才會寫進套件相依,安裝端也才拿得到 -->
     <RestoreEnablePackagePruning>false</RestoreEnablePackagePruning>
     <NoWarn>$(NoWarn);EF1001</NoWarn>
-    <Version>0.1.0-preview.5</Version>
+    <Version>0.1.0-preview.6</Version>
     <Authors>Wilber</Authors>
     <Description>專為 Oracle 11g 撰寫的 EF Core 10 provider(使用官方 3.21.x 驅動),也在 18c、21c 測試通過。預覽版:支援查詢、存檔與遷移。</Description>
     <!-- 讓 IDE 顯示中文說明 -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Copyright>Copyright (c) 2026 Wilber Tsai</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g</RepositoryUrl>
+    <PackageTags>efcore;entity-framework-core;oracle;oracle11g;provider</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <DebugType>embedded</DebugType>
     <!-- 避免把本機路徑寫進套件 -->
@@ -27,7 +32,7 @@
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="../../README.md;../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+    <None Include="../../README.md;../../LICENSE;../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Wilber.EntityFrameworkCore.Oracle11g.UnitTests" />

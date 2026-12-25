@@ -1,10 +1,19 @@
 # Wilber.EntityFrameworkCore.Oracle11g
 
-專為 Oracle 11g 撰寫的 EF Core 10 provider(.NET 10),也在 18c、21c 測試通過。底層用 Oracle 官方的 3.21.x 驅動(23.x 只支援 19c 以上)。
+專為 **Oracle 11g** 撰寫的 EF Core 10 provider,讓 .NET 10 專案可以繼續使用舊的 Oracle 資料庫。
+
+**English:** An unofficial Entity Framework Core 10 provider written for Oracle 11g (11.2), built on Oracle's official 3.21.x managed driver. Supports queries, saving and migrations. Preview quality; documentation is in Traditional Chinese.
+
+## 為什麼需要它
+
+官方的 EF Core 10 套件需要 23.x 驅動,而 23.x 只支援 Oracle 19c 以上,連不到 11g。
+本專案改用仍支援 11g 的 3.21.x 驅動,並且只產生 11g 看得懂的 SQL。如果你的資料庫都是 19c 以上,建議直接使用官方套件。
 
 > 預覽版,請先不要用在正式系統。
 >
 > 還沒驗證:既有系統的真正資料表、多人同時使用、大量資料時的速度。
+
+## 快速開始
 
 ```csharp
 services.AddDbContext<MyDbContext>(o => o.UseOracle11g(connectionString));
@@ -74,7 +83,6 @@ e.Property(x => x.Id).UseSequenceTrigger("ORDER_SEQ", "ORDER_BI");
 
 - **必填的文字欄位不能存空字串**:C# 的 `""` 在 Oracle 就是 NULL,會出現 ORA-01400。
 - **整批修改時,新值要用到別張表,請先 `Select`**:例如 `.Select(l => new { l, l.Order.No }).ExecuteUpdateAsync(...)`。這是 EF Core 本身的限制。
-
 - **空字串就是 NULL**:Oracle 沒有空字串,所以 `x.Name == ""` 會找到 NULL 的資料,`x.Name != ""` 不包含 NULL。
 - **VARCHAR2 欄位請寫明型別**:`HasColumnType("VARCHAR2(50)")`。沒寫會當成 `NVARCHAR2`,結果正確,但可能用不到索引。
 - **CHAR、DATE 欄位也要寫明型別**:`CHAR` 沒寫會因為尾端空白而查不到資料。`DATE` 的參數只精確到秒。
@@ -84,13 +92,21 @@ e.Property(x => x.Id).UseSequenceTrigger("ORDER_SEQ", "ORDER_BI");
 - **查詢逾時可能停不下來**:驅動預設的停止訊號會被 Docker 擋掉,VPN、防火牆也可能擋。請在程式啟動、第一次連線之前加上 `OracleConfiguration.DisableOOB = true;`。
 - **Guid** 以 `RAW(16)` 儲存,位元組順序與 `Guid.ToByteArray()` 相同。
 
-## 安裝本機套件
+## 安裝
 
-把 `.nupkg` 放到一個資料夾,例如 `C:\nupkgs`,然後在專案目錄執行:
+目前還沒有上架到 nuget.org,請先自行打包:
 
-```powershell
-dotnet nuget add source C:\nupkgs -n local-oracle11g
-dotnet add package Wilber.EntityFrameworkCore.Oracle11g --version 0.1.0-preview.5
+```zsh
+git clone https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g.git
+cd Wilber.EntityFrameworkCore.Oracle11g
+dotnet pack src/Wilber.EntityFrameworkCore.Oracle11g -c Release -o artifacts
+```
+
+再把 `artifacts` 資料夾加成套件來源,到你的專案目錄安裝:
+
+```zsh
+dotnet nuget add source <artifacts 的完整路徑> -n local-oracle11g
+dotnet add package Wilber.EntityFrameworkCore.Oracle11g --version 0.1.0-preview.6
 ```
 
 專案必須是 `net10.0`,並移除 `Oracle.EntityFrameworkCore`。其他相依套件會從 nuget.org 下載。
@@ -110,3 +126,21 @@ dotnet test   # 沒設定連線時,整合測試會顯示「略過」
 - 遷移:`EF11G_M_DEPT`、`EF11G_M_DEPT2`、`EF11G_M_EMP`、`EF11G_M_HISTORY`
 - sequence:`EF11G_S_ORDER_SEQ`、`EF11G_S_TRG_SEQ`、`SEQ_EF11G_S_LINE`、`SEQ_EF11G_S_ONLYID`、`EF11G_M_SEQ`
 - trigger:`EF11G_S_TRG_BI`、`EF11G_M_EMP_BI`
+
+## 連線檢查工具
+
+`tools/Oracle11gCheck` 只執行 `SELECT`,不會修改任何資料,可以先確認你的資料庫能不能用:
+
+```zsh
+dotnet run --project tools/Oracle11gCheck
+```
+
+## 授權
+
+本專案採用 [MIT 授權](LICENSE)。`OracleBooleanConverter.cs` 改寫自 EF Core(MIT),聲明見 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+
+相依的 `Oracle.ManagedDataAccess.Core` 是 Oracle 的軟體,**不屬於 MIT 授權**,適用 Oracle 自己的免費散布條款。
+
+## 聲明
+
+這是個人作品,**與 Oracle 公司無關,也未經其認可或支援**。Oracle 是 Oracle 公司及其關係企業的註冊商標,這裡只用來說明相容的資料庫。
