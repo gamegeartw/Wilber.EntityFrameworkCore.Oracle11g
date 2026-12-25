@@ -2,7 +2,12 @@
 
 讓 .NET 10 + EF Core 10 可以使用 Oracle 11g。底層用 Oracle 官方的 3.21.x 驅動(23.x 只支援 19c 以上)。
 
-> 預覽版:查詢、存檔、遷移都可以用,但還沒在真正的 11.2.0.4 上測過,請先不要用在正式系統。
+> 預覽版,請先不要用在正式系統。
+>
+> | 功能 | 11g XE 測試容器 | 11.2.0.4 |
+> |---|---|---|
+> | 查詢 | 通過 | 通過(2026-12-25,只用臨時產生的資料,還沒用真正的資料表驗證) |
+> | 存檔、遷移 | 通過 | 還沒測 |
 
 ```csharp
 services.AddDbContext<MyDbContext>(o => o.UseOracle11g(connectionString));
@@ -87,4 +92,12 @@ dotnet add package Custom.EntityFrameworkCore.Oracle11g --version 0.1.0-preview.
 dotnet test   # 沒設定連線時,整合測試會顯示「略過」
 ```
 
-整合測試需要 `ORACLE11G_TEST_CONN` 連線字串。**只能指向測試資料庫**:測試會建立並刪除 `EF11G_PERSON` 資料表。
+整合測試需要 `ORACLE11G_TEST_CONN` 連線字串。**只能指向測試資料庫**,帳號要能建立 table、sequence、trigger。
+
+測試會在該帳號底下建立下列物件,**開始前和結束後都會刪除同名的物件(不進資源回收筒)**,請先確認沒有撞名。中途中斷可能會留下部分物件,重跑時會先清掉。
+
+- 查詢:`EF11G_PERSON`、`EF11G_CUSTOMER`、`EF11G_ORDER`、`EF11G_LINE`
+- 存檔:`EF11G_S_ORDER`、`EF11G_S_LINE`、`EF11G_S_TRG`、`EF11G_S_CODE`、`EF11G_S_ONLYID`
+- 遷移:`EF11G_M_DEPT`、`EF11G_M_DEPT2`、`EF11G_M_EMP`、`EF11G_M_HISTORY`
+- sequence:`EF11G_S_ORDER_SEQ`、`EF11G_S_TRG_SEQ`、`SEQ_EF11G_S_LINE`、`SEQ_EF11G_S_ONLYID`、`EF11G_M_SEQ`
+- trigger:`EF11G_S_TRG_BI`、`EF11G_M_EMP_BI`
