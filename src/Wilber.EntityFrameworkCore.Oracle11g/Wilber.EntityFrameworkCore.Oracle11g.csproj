@@ -10,14 +10,14 @@
     <NoWarn>$(NoWarn);EF1001</NoWarn>
     <Version>0.1.0-preview.6</Version>
     <Authors>Wilber</Authors>
-    <Description>專為 Oracle 11g 撰寫的 EF Core 10 provider(使用官方 3.21.x 驅動),也在 18c、21c 測試通過。預覽版:支援查詢、存檔與遷移。</Description>
+    <Description>Unofficial Entity Framework Core 10 provider for Oracle 11g (11.2), built on the official 3.21.x managed driver. Supports LINQ queries, saving and migrations. Also tested on 18c and 21c. Preview. | 專為 Oracle 11g 撰寫的 EF Core 10 provider,使用官方 3.21.x 驅動,支援查詢、存檔與遷移,也在 18c、21c 測試通過。預覽版。</Description>
     <!-- 讓 IDE 顯示中文說明 -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Copyright>Copyright (c) 2026 Wilber Tsai</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g</PackageProjectUrl>
     <RepositoryUrl>https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g</RepositoryUrl>
-    <PackageTags>efcore;entity-framework-core;oracle;oracle11g;provider</PackageTags>
+    <PackageTags>efcore;ef-core;entity-framework-core;entityframeworkcore;efcore10;orm;database;data;provider;oracle;oracle11g;oracle-11g;11gr2;odp.net;dotnet;net10;linq;migrations</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <DebugType>embedded</DebugType>
     <!-- 避免把本機路徑寫進套件 -->

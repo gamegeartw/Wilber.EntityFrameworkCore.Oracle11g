@@ -1,8 +1,82 @@
 # Wilber.EntityFrameworkCore.Oracle11g
 
-專為 **Oracle 11g** 撰寫的 EF Core 10 provider,讓 .NET 10 專案可以繼續使用舊的 Oracle 資料庫。
+**English** first, [繁體中文](#繁體中文) below.
 
-**English:** An unofficial Entity Framework Core 10 provider written for Oracle 11g (11.2), built on Oracle's official 3.21.x managed driver. Supports queries, saving and migrations. Preview quality; documentation is in Traditional Chinese.
+An unofficial Entity Framework Core 10 provider written for **Oracle 11g (11.2)**, so .NET 10 apps can keep using older Oracle databases.
+
+> **Preview. Not recommended for production yet.** Not yet verified: existing real-world schemas, concurrent load, and performance on large data sets.
+
+## Why
+
+Oracle's official EF Core 10 package requires the 23.x driver, which only supports Oracle 19c and later. This provider uses the 3.21.x driver, which can still connect to 11g, and generates only SQL that 11g understands. If all your databases are 19c or later, use the official package instead.
+
+## Install
+
+```shell
+dotnet add package Wilber.EntityFrameworkCore.Oracle11g --prerelease
+```
+
+Requires `net10.0`. Remove `Oracle.EntityFrameworkCore` first: the two packages need different driver versions and cannot be used in the same app.
+
+## Quick start
+
+```csharp
+services.AddDbContext<MyDbContext>(o => o.UseOracle11g(connectionString));
+```
+
+No compatibility setting is needed. When moving from the official package, change `UseOracle` to `UseOracle11g` and remove `UseOracleSQLCompatibility(...)`.
+
+## Tested versions
+
+| Oracle version | 54 integration tests (2026-12-25) |
+|---|---|
+| 11.2.0.2 (XE), 11.2.0.4 | Passed |
+| 18c (XE 18.4), 21c (XE 21.3) | Passed |
+| 19c | Not tested directly; expected to work, since 18c and 21c pass |
+
+## Features
+
+- LINQ queries: filtering, paging (`ROWNUM`), joins, `Include`, `GroupBy`, set operations, subqueries, and `Contains` with more than 1,000 values
+- String, date and math functions
+- `SaveChanges`, transactions, concurrency tokens, `ExecuteUpdate` and `ExecuteDelete`
+- Migrations, including `dotnet ef migrations add`, `database update` and `migrations script`
+
+**Not supported:** scaffolding from an existing database, stored procedure mapping for saves, queries that need `APPLY`, and idempotent migration scripts.
+
+## Primary keys
+
+11g has no identity columns, so integer keys use sequences:
+
+```csharp
+// 1. Default: uses a sequence named SEQ_<table>
+// 2. Use a specific sequence, no trigger needed
+e.Property(x => x.Id).UseSequence("ORDER_SEQ");
+// 3. An existing trigger already assigns the key: this line is required
+e.Property(x => x.Id).ValueGeneratedOnAdd();
+// 4. Let migrations create both the sequence and the trigger
+e.Property(x => x.Id).UseSequenceTrigger("ORDER_SEQ", "ORDER_BI");
+```
+
+## Things to know
+
+- Oracle treats an empty string as `NULL`, so a required text column cannot store `""`.
+- Specify the type for `VARCHAR2`, `CHAR` and `DATE` columns, for example `HasColumnType("VARCHAR2(50)")`. Otherwise indexes may not be used, or `CHAR` values may not match.
+- Column names are case-sensitive. Map existing upper-case columns with `HasColumnName("NAME")`.
+- Oracle commits after every DDL statement, so a failed migration is **not** rolled back. Review the script and back up first, and never run migrations from two machines at once.
+- Over a VPN, firewall or Docker, set `OracleConfiguration.DisableOOB = true;` before the first connection so that command timeouts work.
+- The integration tests create and drop `EF11G_*` objects. Run them against a test database only.
+
+## License
+
+[MIT](https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g/blob/master/LICENSE). `OracleBooleanConverter.cs` is adapted from EF Core (MIT); see [THIRD-PARTY-NOTICES.md](https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g/blob/master/THIRD-PARTY-NOTICES.md). The `Oracle.ManagedDataAccess.Core` dependency is Oracle software under Oracle's own free-use terms, not MIT.
+
+This is a personal project. It is **not affiliated with, endorsed by, or supported by Oracle**. Oracle is a registered trademark of Oracle and/or its affiliates.
+
+---
+
+# 繁體中文
+
+專為 **Oracle 11g** 撰寫的 EF Core 10 provider,讓 .NET 10 專案可以繼續使用舊的 Oracle 資料庫。
 
 ## 為什麼需要它
 
@@ -94,19 +168,8 @@ e.Property(x => x.Id).UseSequenceTrigger("ORDER_SEQ", "ORDER_BI");
 
 ## 安裝
 
-目前還沒有上架到 nuget.org,請先自行打包:
-
 ```zsh
-git clone https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g.git
-cd Wilber.EntityFrameworkCore.Oracle11g
-dotnet pack src/Wilber.EntityFrameworkCore.Oracle11g -c Release -o artifacts
-```
-
-再把 `artifacts` 資料夾加成套件來源,到你的專案目錄安裝:
-
-```zsh
-dotnet nuget add source <artifacts 的完整路徑> -n local-oracle11g
-dotnet add package Wilber.EntityFrameworkCore.Oracle11g --version 0.1.0-preview.6
+dotnet add package Wilber.EntityFrameworkCore.Oracle11g --prerelease
 ```
 
 專案必須是 `net10.0`,並移除 `Oracle.EntityFrameworkCore`。其他相依套件會從 nuget.org 下載。
@@ -137,7 +200,7 @@ dotnet run --project tools/Oracle11gCheck
 
 ## 授權
 
-本專案採用 [MIT 授權](LICENSE)。`OracleBooleanConverter.cs` 改寫自 EF Core(MIT),聲明見 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+本專案採用 [MIT 授權](https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g/blob/master/LICENSE)。`OracleBooleanConverter.cs` 改寫自 EF Core(MIT),聲明見 [THIRD-PARTY-NOTICES.md](https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g/blob/master/THIRD-PARTY-NOTICES.md)。
 
 相依的 `Oracle.ManagedDataAccess.Core` 是 Oracle 的軟體,**不屬於 MIT 授權**,適用 Oracle 自己的免費散布條款。
 
