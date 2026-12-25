@@ -1,0 +1,18 @@
+# 建置輸出
+bin/
+obj/
+TestResults/
+
+# 可重新產生的套件與執行檔
+artifacts/
+
+# IDE 與系統檔
+.idea/
+.vs/
+.vscode/
+*.user
+.DS_Store
+
+# 本機工作記錄
+.remember/
+.claude/settings.local.json
