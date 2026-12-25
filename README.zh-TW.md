@@ -1,6 +1,7 @@
 # Wilber.EntityFrameworkCore.Oracle11g
 
 [![CI](https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g/actions/workflows/ci.yml/badge.svg)](https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g/actions/workflows/ci.yml)
+[![NuGet](https://img.shields.io/nuget/vpre/Wilber.EntityFrameworkCore.Oracle11g?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Wilber.EntityFrameworkCore.Oracle11g)
 [![license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/gamegeartw/Wilber.EntityFrameworkCore.Oracle11g/blob/master/LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-10-512bd4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![EF Core](https://img.shields.io/badge/EF%20Core-10-512bd4)](https://learn.microsoft.com/ef/core/)
