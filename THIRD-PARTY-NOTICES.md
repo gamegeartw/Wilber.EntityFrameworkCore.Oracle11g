@@ -1,6 +1,6 @@
 # 第三方授權聲明
 
-`src/Custom.EntityFrameworkCore.Oracle11g/Query/OracleBooleanConverter.cs` 改寫自
+`src/Wilber.EntityFrameworkCore.Oracle11g/Query/OracleBooleanConverter.cs` 改寫自
 [Entity Framework Core](https://github.com/dotnet/efcore) 的 `SearchConditionConverter`,授權如下:
 
 The MIT License (MIT)

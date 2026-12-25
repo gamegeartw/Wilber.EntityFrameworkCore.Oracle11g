@@ -8,6 +8,6 @@
     <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/Custom.EntityFrameworkCore.Oracle11g/Custom.EntityFrameworkCore.Oracle11g.csproj" />
+    <ProjectReference Include="../../src/Wilber.EntityFrameworkCore.Oracle11g/Wilber.EntityFrameworkCore.Oracle11g.csproj" />
   </ItemGroup>
 </Project>

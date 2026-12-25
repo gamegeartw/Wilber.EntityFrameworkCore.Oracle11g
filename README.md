@@ -1,6 +1,6 @@
-# Custom.EntityFrameworkCore.Oracle11g
+# Wilber.EntityFrameworkCore.Oracle11g
 
-讓 .NET 10 + EF Core 10 可以使用 Oracle 11g。底層用 Oracle 官方的 3.21.x 驅動(23.x 只支援 19c 以上)。
+專為 Oracle 11g 撰寫的 EF Core 10 provider(.NET 10),也在 18c、21c 測試通過。底層用 Oracle 官方的 3.21.x 驅動(23.x 只支援 19c 以上)。
 
 > 預覽版,請先不要用在正式系統。
 >
@@ -90,7 +90,7 @@ e.Property(x => x.Id).UseSequenceTrigger("ORDER_SEQ", "ORDER_BI");
 
 ```powershell
 dotnet nuget add source C:\nupkgs -n local-oracle11g
-dotnet add package Custom.EntityFrameworkCore.Oracle11g --version 0.1.0-preview.4
+dotnet add package Wilber.EntityFrameworkCore.Oracle11g --version 0.1.0-preview.5
 ```
 
 專案必須是 `net10.0`,並移除 `Oracle.EntityFrameworkCore`。其他相依套件會從 nuget.org 下載。
