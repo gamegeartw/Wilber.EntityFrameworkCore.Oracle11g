@@ -1,0 +1,27 @@
+name: Publish to NuGet
+
+# 只能手動執行:nuget.org 上傳後不能刪除
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # 向 nuget.org 證明身分,換取短期金鑰
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test Wilber.EntityFrameworkCore.Oracle11g.slnx -c Release
+      - run: dotnet pack src/Wilber.EntityFrameworkCore.Oracle11g -c Release -o artifacts
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: Cheng-Wei-Tsai
+      - run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
